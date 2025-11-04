@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather - FAST</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+</head>
+<body>
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="logo-container">
+      <img src="fast-logo.jpg" alt="FAST Logo" class="logo" />
+      <div class="logo-text">
+        <h1>FAST</h1>
+        <p>Fast Agriculture System Technology</p>
+      </div>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="weather.html" class="active">Weather</a></li>
+        <li><a href="market.html">Weekly Market</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li id="authLink"><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<style>
+.clean-btn {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #1e88e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.clean-btn:hover {
+  background-color: #1565c0;
+}
+</style>
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const userEmail = localStorage.getItem("userEmail");
+    const authLink = document.getElementById("auth-link");
+
+    if (userEmail) {
+      // If logged in → show Profile
+      authLink.innerHTML = `<a href="profile.html" class="profile-btn">
+        <i class="fa-solid fa-user"></i> Profile
+      </a>`;
+    } else {
+      // If not logged in → show Login
+      authLink.innerHTML = `<a href="login.html" class="login-btn">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </a>`;
+    }
+  });
+</script>
+
+</body>
+</html>
+
+</header>
+
+<div class="weather-hero">
+  <div class="weather-overlay">
+    <h1>Real-Time Weather Monitoring</h1>
+    <p>Sensor-based & forecast data for smarter farming decisions</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="location-selector">
+    <form class="location-form">
+      <div class="location-input">
+        <button type="button" id="useLocation"><i class="fas fa-map-marker-alt"></i> Use My Location</button>
+      </div>
+      <div class="location-input">
+        <select id="dataSource">
+          <option value="hardware">Hardware Unit</option>
+          <option value="weather">Weather Station</option>
+        </select>
+      </div>
+      <div class="location-input">
+        <button type="button" id="fetchWeather"><i class="fas fa-cloud"></i> Get Weather</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<section class="weather-data">
+  <div class="container">
+    <h2>Current Weather Conditions</h2>
+    <p class="text-center" id="location-display">Fetching location...</p>
+    <div class="weather-cards">
+      <div class="weather-card"><i class="fas fa-temperature-high"></i><h3>Temperature</h3><div class="value" id="tempValue">-- °C</div></div>
+      <div class="weather-card"><i class="fas fa-tint"></i><h3>Humidity</h3><div class="value" id="humValue">-- %</div></div>
+      <div class="weather-card"><i class="fas fa-tachometer-alt"></i><h3>Pressure</h3><div class="value" id="pressValue">-- hPa</div></div>
+<div class="weather-card" id="soilCard" style="display:none;">
+  <i class="fas fa-seedling"></i>
+  <h3>Soil Moisture</h3>
+  <div class="value" id="soilValue">-- %</div>
+</div>
+<div class="weather-card" id="windHardwareCard" style="display:none;">
+  <i class="fas fa-fan"></i>
+  <h3>Wind Speed</h3>
+  <div class="value" id="windHardwareValue">-- km/h</div>
+</div>
+
+
+
+<div class="weather-card" id="rainHardwareCard" style="display:none;">
+  <i class="fas fa-cloud-showers-heavy"></i>
+  <h3>Rain Level</h3>
+  <div class="value" id="rainHardwareValue">-- %</div>
+</div>
+<div class="weather-card" id="soilStatusCard" style="display:none;">
+  <i class="fas fa-seedling"></i>
+  <h3>Soil Status</h3>
+  <div class="value" id="soilStatusValue">--</div>
+</div>
+
+      <div class="weather-card" id="windCard"><i class="fas fa-wind"></i><h3>Wind Speed</h3><div class="value" id="windValue">-- km/h</div></div>
+      <div class="weather-card" id="windDirCard"><i class="fas fa-compass"></i><h3>Wind Direction</h3><div class="value" id="windDirValue">-- °</div></div>
+      <div class="weather-card" id="cloudCard"><i class="fas fa-cloud"></i><h3>Cloud Cover</h3><div class="value" id="cloudValue">-- %</div></div>
+      <div class="weather-card" id="rainCard"><i class="fas fa-cloud-rain"></i><h3>Rain</h3><div class="value" id="rainValue">-- mm</div></div>
+      <div class="weather-card" id="dewCard"><i class="fas fa-temperature-low"></i><h3>Dew Point</h3><div class="value" id="dewValue">-- °C</div></div>
+      <div class="weather-card" id="uvCard"><i class="fas fa-sun"></i><h3>UV Index</h3><div class="value" id="uvValue">--</div></div>
+      <div class="weather-card" id="solarCard"><i class="fas fa-solar-panel"></i><h3>Solar Radiation</h3><div class="value" id="solarValue">-- W/m²</div></div>
+      <div class="weather-card" id="sunriseCard"><i class="fas fa-sun"></i><h3>Sunrise</h3><div class="value" id="sunriseValue">--</div></div>
+      <div class="weather-card" id="sunsetCard"><i class="fas fa-moon"></i><h3>Sunset</h3><div class="value" id="sunsetValue">--</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="live-camera" id="cameraSection" style="display:none;">
+  <div class="container">
+    <h2>Live Sky Camera</h2>
+    <p>Real-time sky feed from Raspberry Pi</p>
+    <div class="camera-container">
+  <img id="cameraFeed" src="http://192.168.31.68:5000/video" alt="Live Camera Feed" class="camera-feed"/>
+  <button id="cleanLensBtn" class="clean-btn"><i class="fa-solid fa-brush"></i> Clean Lens</button>
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3>FAST</h3>
+        <p>Fast Agriculture System Technology</p>
+        <p>"Smart Farming for a Smarter Future"</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="weather.html">Weather</a></li>
+          <li><a href="market.html">Weekly Market</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-envelope"></i> info@fastfarming.org</p>
+        <p><i class="fas fa-phone"></i> +91 1234567890</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2025 FAST - All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('cleanLensBtn').addEventListener('click', () => {
+  fetch('http://192.168.31.68:5000/clean_lens', { method: 'POST' })
+    .then(r => r.json())
+    .then(data => {
+      alert(data.message || "Lens cleaning command sent!");
+    })
+    .catch(() => alert("Failed to trigger motor."));
+});
+</script>
+
+
+<script>
+const API_BASE = "https://api.open-meteo.com/v1/forecast";
+
+document.getElementById('useLocation').addEventListener('click', () => {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(pos => {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+      document.getElementById('location-display').textContent = `Lat: ${lat.toFixed(2)}, Lon: ${lon.toFixed(2)}`;
+      document.getElementById('fetchWeather').dataset.lat = lat;
+      document.getElementById('fetchWeather').dataset.lon = lon;
+    });
+  } else {
+    alert('Geolocation not supported');
+  }
+});
+
+async function getLocationName(lat, lon) {
+  try {
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+    const data = await res.json();
+    const addr = data.address;
+    return (
+      addr.city ||
+      addr.town ||
+      addr.village ||
+      addr.suburb ||
+      addr.county ||
+      addr.state_district ||
+      addr.state ||
+      `Lat: ${lat}, Lon: ${lon}`
+    );
+  } catch (e) {
+    console.error("Reverse geocoding error:", e);
+    return `Lat: ${lat}, Lon: ${lon}`;
+  }
+}
+
+document.getElementById('fetchWeather').addEventListener('click', async () => {
+  const type = document.getElementById('dataSource').value;
+  const lat = document.getElementById('fetchWeather').dataset.lat;
+  const lon = document.getElementById('fetchWeather').dataset.lon;
+  const locationName = await getLocationName(lat, lon);
+  document.getElementById('location-display').textContent = `${locationName} (Lat: ${lat}, Lon: ${lon})`;
+
+if (type === 'hardware') {
+    document.getElementById('cameraSection').style.display = 'block';
+
+    // Show Soil & Rain cards
+    document.getElementById('soilCard').style.display = 'block';
+    document.getElementById('rainHardwareCard').style.display = 'block';
+    document.getElementById('soilStatusCard').style.display = 'block';
+    document.getElementById('windHardwareCard').style.display = 'block';
+
+    fetch('http://192.168.31.68:5000/data')
+    .then(r => r.json())
+    .then(data => {
+  document.getElementById('tempValue').textContent = data.temperature + ' °C';
+  document.getElementById('humValue').textContent = data.humidity + ' %';
+  document.getElementById('pressValue').textContent = data.pressure + ' hPa';
+  document.getElementById('soilValue').textContent = data.soil + ' %';
+  document.getElementById('rainHardwareValue').textContent = data.rain + ' %';
+  document.getElementById('windHardwareValue').textContent = data.wind_speed + ' km/h';
+
+
+  const soilVal = data.soil;
+  let status = "Unknown";
+
+  if (soilVal <= 30) status = "Dry";
+  else if (soilVal <= 60) status = "Normal";
+  else status = "Wet";
+
+  document.getElementById('soilStatusValue').textContent = status;
+})
+
+    .catch(() => alert('Error fetching hardware data'));
+
+    // Hide Weather Station-only cards
+    ['windCard','windDirCard','cloudCard','rainCard','dewCard','uvCard','solarCard','sunriseCard','sunsetCard']
+    .forEach(id=>document.getElementById(id).style.display='none');
+} else {
+    document.getElementById('cameraSection').style.display = 'none';
+    ['windCard','windDirCard','cloudCard','rainCard','dewCard','uvCard','solarCard','sunriseCard','sunsetCard'].forEach(id=>         document.getElementById(id).style.display='block');document.getElementById('soilCard').style.display = 'none';
+document.getElementById('rainHardwareCard').style.display = 'none';
+document.getElementById('soilStatusCard').style.display = 'none';
+document.getElementById('windHardwareCard').style.display = 'none';
+
+    const url = `${API_BASE}?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m,cloud_cover,precipitation,dew_point_2m,uv_index,shortwave_radiation&daily=sunrise,sunset&timezone=auto`;
+    fetch(url)
+    .then(r => r.json())
+    .then(data => {
+      const c = data.current;
+      const d = data.daily;
+      document.getElementById('tempValue').textContent = c.temperature_2m + ' °C';
+      document.getElementById('humValue').textContent = c.relative_humidity_2m + ' %';
+      document.getElementById('pressValue').textContent = c.surface_pressure + ' hPa';
+      document.getElementById('windValue').textContent = c.wind_speed_10m + ' km/h';
+      document.getElementById('windDirValue').textContent = c.wind_direction_10m + ' °';
+      document.getElementById('cloudValue').textContent = c.cloud_cover + ' %';
+      document.getElementById('rainValue').textContent = c.precipitation + ' mm';
+      document.getElementById('dewValue').textContent = c.dew_point_2m + ' °C';
+      document.getElementById('uvValue').textContent = c.uv_index;
+      document.getElementById('solarValue').textContent = c.shortwave_radiation + ' W/m²';
+      document.getElementById('sunriseValue').textContent = d.sunrise[0].split('T')[1];
+      document.getElementById('sunsetValue').textContent = d.sunset[0].split('T')[1];
+    })
+    .catch(() => alert('Error fetching weather station data'));
+  }
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const authLink = document.getElementById("authLink");
+  const userEmail = localStorage.getItem("userEmail");
+
+  if (userEmail) {
+    authLink.innerHTML = '<a href="profile.html">Profile</a>';
+  } else {
+    authLink.innerHTML = '<a href="login.html">Login</a>';
+  }
+});
+
+</script>
+</body>
+</html>

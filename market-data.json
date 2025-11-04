@@ -1,0 +1,436 @@
+[
+  {
+    "name": "Potato",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/1r1Cj2G.jpg",
+    "prices": {"akurdi":"32-34","punawale":"30-33","chinchwad":"33-35","kalewadi":"31-34","thergaon":"32-36","ravet":"33-37","nigdi":"31-33","pimpri":"31-33","tathawade":"32-35","wakad":"35-37"},
+    "availability":"high"
+  },
+  {
+    "name": "Tomato",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/NFj5z4K.jpg",
+    "prices": {"akurdi":"28-30","punawale":"29-32","chinchwad":"30-33","kalewadi":"28-31","thergaon":"30-32","ravet":"29-31","nigdi":"27-30","pimpri":"27-29","tathawade":"28-30","wakad":"29-31"},
+    "availability":"medium"
+  },
+  {
+    "name": "Onion",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/9Rjq0Gq.jpg",
+    "prices": {"akurdi":"40-45","punawale":"42-46","chinchwad":"41-44","kalewadi":"40-43","thergaon":"42-45","ravet":"43-46","nigdi":"39-42","pimpri":"40-44","tathawade":"41-45","wakad":"44-47"},
+    "availability":"high"
+  },
+  {
+    "name": "Cabbage",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/bxHkkhe.jpg",
+    "prices": {"akurdi":"25-28","punawale":"26-29","chinchwad":"25-28","kalewadi":"24-27","thergaon":"25-28","ravet":"26-29","nigdi":"24-26","pimpri":"25-28","tathawade":"25-27","wakad":"27-30"},
+    "availability":"medium"
+  },
+  {
+    "name": "Carrot",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/NhzAGxG.jpg",
+    "prices": {"akurdi":"35-38","punawale":"36-39","chinchwad":"34-37","kalewadi":"35-38","thergaon":"36-39","ravet":"37-40","nigdi":"33-36","pimpri":"35-38","tathawade":"34-37","wakad":"38-41"},
+    "availability":"medium"
+  },
+  {
+    "name": "Capsicum",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/YlhMCKk.jpg",
+    "prices": {"akurdi":"50-55","punawale":"48-52","chinchwad":"49-53","kalewadi":"50-54","thergaon":"51-55","ravet":"52-56","nigdi":"48-52","pimpri":"50-54","tathawade":"49-53","wakad":"53-57"},
+    "availability":"medium"
+  },
+  {
+    "name": "Cucumber",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/UeX38VH.jpg",
+    "prices": {"akurdi":"20-22","punawale":"21-23","chinchwad":"20-23","kalewadi":"19-22","thergaon":"20-23","ravet":"21-24","nigdi":"19-21","pimpri":"20-22","tathawade":"20-23","wakad":"22-25"},
+    "availability":"high"
+  },
+  {
+    "name": "Cauliflower",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/wb8m4bF.jpg",
+    "prices": {"akurdi":"35-38","punawale":"36-39","chinchwad":"34-37","kalewadi":"35-38","thergaon":"36-39","ravet":"37-40","nigdi":"33-36","pimpri":"35-38","tathawade":"34-37","wakad":"38-41"},
+    "availability":"medium"
+  },
+  {
+    "name": "Spinach",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/ICJu1Ka.jpg",
+    "prices": {"akurdi":"15-18","punawale":"16-19","chinchwad":"14-17","kalewadi":"15-18","thergaon":"16-19","ravet":"17-20","nigdi":"13-16","pimpri":"15-18","tathawade":"14-17","wakad":"18-21"},
+    "availability":"high"
+  },
+  {
+    "name": "Brinjal",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/eR0yhCv.jpg",
+    "prices": {"akurdi":"30-33","punawale":"31-34","chinchwad":"29-32","kalewadi":"30-33","thergaon":"31-34","ravet":"32-35","nigdi":"28-31","pimpri":"30-33","tathawade":"29-32","wakad":"33-36"},
+    "availability":"medium"
+  },
+  {
+    "name": "Ladyfinger",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/8tN9C4y.jpg",
+    "prices": {"akurdi":"25-28","punawale":"26-29","chinchwad":"24-27","kalewadi":"25-28","thergaon":"26-29","ravet":"27-30","nigdi":"23-26","pimpri":"25-28","tathawade":"24-27","wakad":"28-31"},
+    "availability":"high"
+  },
+  {
+    "name": "Apple",
+    "category": "fruits",
+    "image": "https://i.imgur.com/Z6vBBlZ.jpg",
+    "prices": {"akurdi":"125-135","punawale":"120-130","chinchwad":"120-130","kalewadi":"123-132","thergaon":"125-138","ravet":"130-140","nigdi":"122-130","pimpri":"130-140","tathawade":"128-138","wakad":"135-145"},
+    "availability":"medium"
+  },
+  {
+    "name": "Banana",
+    "category": "fruits",
+    "image": "https://i.imgur.com/7pD0ZzS.jpg",
+    "prices": {"akurdi":"40-45","punawale":"42-46","chinchwad":"41-44","kalewadi":"40-43","thergaon":"42-45","ravet":"43-46","nigdi":"39-42","pimpri":"40-44","tathawade":"41-45","wakad":"44-47"},
+    "availability":"high"
+  },
+  {
+    "name": "Orange",
+    "category": "fruits",
+    "image": "https://i.imgur.com/JZshJxd.jpg",
+    "prices": {"akurdi":"80-85","punawale":"82-87","chinchwad":"81-86","kalewadi":"80-85","thergaon":"82-87","ravet":"83-88","nigdi":"79-84","pimpri":"80-85","tathawade":"81-86","wakad":"84-89"},
+    "availability":"medium"
+  },
+  {
+    "name": "Mango",
+    "category": "fruits",
+    "image": "https://i.imgur.com/VLGmN6F.jpg",
+    "prices": {"akurdi":"150-180","punawale":"155-185","chinchwad":"148-178","kalewadi":"150-180","thergaon":"155-185","ravet":"160-190","nigdi":"145-175","pimpri":"150-180","tathawade":"148-178","wakad":"165-195"},
+    "availability":"high"
+  },
+  {
+    "name": "Pineapple",
+    "category": "fruits",
+    "image": "https://i.imgur.com/MzTZTt1.jpg",
+    "prices": {"akurdi":"60-70","punawale":"62-72","chinchwad":"58-68","kalewadi":"60-70","thergaon":"62-72","ravet":"65-75","nigdi":"57-67","pimpri":"60-70","tathawade":"58-68","wakad":"66-76"},
+    "availability":"medium"
+  },
+  {
+    "name": "Papaya",
+    "category": "fruits",
+    "image": "https://i.imgur.com/utQb3yb.jpg",
+    "prices": {"akurdi":"50-55","punawale":"52-57","chinchwad":"51-56","kalewadi":"50-55","thergaon":"52-57","ravet":"53-58","nigdi":"49-54","pimpri":"50-55","tathawade":"51-56","wakad":"54-59"},
+    "availability":"high"
+  },
+  {
+    "name": "Wheat",
+    "category": "grains",
+    "image": "https://i.imgur.com/0EHz3mO.jpg",
+    "prices": {"akurdi":"55-60","punawale":"53-58","chinchwad":"52-57","kalewadi":"55-60","thergaon":"54-59","ravet":"53-58","nigdi":"50-55","pimpri":"55-60","tathawade":"54-59","wakad":"57-62"},
+    "availability":"high"
+  },
+  {
+    "name": "Rice",
+    "category": "grains",
+    "image": "https://i.imgur.com/2lP0qfU.jpg",
+    "prices": {"akurdi":"60-65","punawale":"58-63","chinchwad":"57-62","kalewadi":"60-65","thergaon":"59-64","ravet":"58-63","nigdi":"55-60","pimpri":"60-65","tathawade":"59-64","wakad":"62-67"},
+    "availability":"medium"
+  },
+  {
+    "name": "Milk",
+    "category": "dairy",
+    "image": "https://i.imgur.com/zi4N1gz.jpg",
+    "prices": {"akurdi":"60-62","punawale":"58-61","chinchwad":"59-61","kalewadi":"60-63","thergaon":"59-62","ravet":"58-61","nigdi":"58-60","pimpri":"60-62","tathawade":"59-61","wakad":"61-64"},
+    "availability":"high"
+  },
+  {
+    "name": "Paneer",
+    "category": "dairy",
+    "image": "https://i.imgur.com/ZcZc0t0.jpg",
+    "prices": {"akurdi":"250-280","punawale":"245-275","chinchwad":"248-278","kalewadi":"250-280","thergaon":"255-285","ravet":"260-290","nigdi":"240-270","pimpri":"250-280","tathawade":"248-278","wakad":"265-295"},
+    "availability":"medium"
+  },
+  {
+    "name": "Butter",
+    "category": "dairy",
+    "image": "https://i.imgur.com/J6PzVgO.jpg",
+    "prices": {"akurdi":"200-220","punawale":"195-215","chinchwad":"198-218","kalewadi":"200-220","thergaon":"205-225","ravet":"210-230","nigdi":"190-210","pimpri":"200-220","tathawade":"198-218","wakad":"215-235"},
+    "availability":"medium"
+  },
+  {
+    "name": "Yogurt",
+    "category": "dairy",
+    "image": "https://i.imgur.com/ah7QrRk.jpg",
+    "prices": {"akurdi":"50-55","punawale":"48-53","chinchwad":"49-54","kalewadi":"50-55","thergaon":"52-57","ravet":"53-58","nigdi":"47-52","pimpri":"50-55","tathawade":"49-54","wakad":"54-59"},
+    "availability":"high"
+  },
+  {
+    "name": "Ginger",
+    "category": "spices",
+    "image": "https://i.imgur.com/2n7RXfV.jpg",
+    "prices": {"akurdi":"120-130","punawale":"118-128","chinchwad":"119-129","kalewadi":"120-130","thergaon":"122-132","ravet":"123-133","nigdi":"117-127","pimpri":"120-130","tathawade":"119-129","wakad":"124-134"},
+    "availability":"medium"
+  },
+  {
+    "name": "Garlic",
+    "category": "spices",
+    "image": "https://i.imgur.com/EHdxRr5.jpg",
+    "prices": {"akurdi":"150-160","punawale":"148-158","chinchwad":"149-159","kalewadi":"150-160","thergaon":"152-162","ravet":"153-163","nigdi":"147-157","pimpri":"150-160","tathawade":"149-159","wakad":"154-164"},
+    "availability":"high"
+  },
+  {
+    "name": "Turmeric Powder",
+    "category": "spices",
+    "image": "https://i.imgur.com/y6Q6jz8.jpg",
+    "prices": {"akurdi":"180-190","punawale":"178-188","chinchwad":"179-189","kalewadi":"180-190","thergaon":"182-192","ravet":"183-193","nigdi":"177-187","pimpri":"180-190","tathawade":"179-189","wakad":"184-194"},
+    "availability":"medium"
+  },
+  {
+    "name": "Chili Powder",
+    "category": "spices",
+    "image": "https://i.imgur.com/89a8pmv.jpg",
+    "prices": {"akurdi":"200-220","punawale":"198-218","chinchwad":"199-219","kalewadi":"200-220","thergaon":"202-222","ravet":"203-223","nigdi":"197-217","pimpri":"200-220","tathawade":"199-219","wakad":"204-224"},
+    "availability":"high"
+  },
+  {
+    "name": "Coriander Powder",
+    "category": "spices",
+    "image": "https://i.imgur.com/X8GZsJi.jpg",
+    "prices": {"akurdi":"160-170","punawale":"158-168","chinchwad":"159-169","kalewadi":"160-170","thergaon":"162-172","ravet":"163-173","nigdi":"157-167","pimpri":"160-170","tathawade":"159-169","wakad":"164-174"},
+    "availability":"medium"
+  },
+  {
+    "name": "Red Lentils",
+    "category": "pulses",
+    "image": "https://i.imgur.com/Id7ehZ9.jpg",
+    "prices": {"akurdi":"120-130","punawale":"118-128","chinchwad":"119-129","kalewadi":"120-130","thergaon":"122-132","ravet":"123-133","nigdi":"117-127","pimpri":"120-130","tathawade":"119-129","wakad":"124-134"},
+    "availability":"high"
+  },
+  {
+    "name": "Green Gram",
+    "category": "pulses",
+    "image": "https://i.imgur.com/fLJ7Hqu.jpg",
+    "prices": {"akurdi":"130-140","punawale":"128-138","chinchwad":"129-139","kalewadi":"130-140","thergaon":"132-142","ravet":"133-143","nigdi":"127-137","pimpri":"130-140","tathawade":"129-139","wakad":"134-144"},
+    "availability":"medium"
+  },
+  {
+    "name": "Chickpeas",
+    "category": "pulses",
+    "image": "https://i.imgur.com/IkpIh6T.jpg",
+    "prices": {"akurdi":"90-100","punawale":"88-98","chinchwad":"89-99","kalewadi":"90-100","thergaon":"92-102","ravet":"93-103","nigdi":"87-97","pimpri":"90-100","tathawade":"89-99","wakad":"94-104"},
+    "availability":"high"
+  },
+  {
+    "name": "Moong Dal",
+    "category": "pulses",
+    "image": "https://i.imgur.com/7gCyYex.jpg",
+    "prices": {"akurdi":"120-130","punawale":"118-128","chinchwad":"119-129","kalewadi":"120-130","thergaon":"122-132","ravet":"123-133","nigdi":"117-127","pimpri":"120-130","tathawade":"119-129","wakad":"124-134"},
+    "availability":"medium"
+  },
+  {
+    "name": "Toor Dal",
+    "category": "pulses",
+    "image": "https://i.imgur.com/F1YBqZk.jpg",
+    "prices": {"akurdi":"110-120","punawale":"108-118","chinchwad":"109-119","kalewadi":"110-120","thergaon":"112-122","ravet":"113-123","nigdi":"107-117","pimpri":"110-120","tathawade":"109-119","wakad":"114-124"},
+    "availability":"high"
+  },
+  {
+    "name": "Beetroot",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/4R7YtRl.jpg",
+    "prices": {"akurdi":"35-38","punawale":"36-39","chinchwad":"34-37","kalewadi":"35-38","thergaon":"36-39","ravet":"37-40","nigdi":"33-36","pimpri":"35-38","tathawade":"34-37","wakad":"38-41"},
+    "availability":"medium"
+  },
+  {
+    "name": "Radish",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/AW5xPNH.jpg",
+    "prices": {"akurdi":"20-22","punawale":"21-23","chinchwad":"20-22","kalewadi":"19-21","thergaon":"20-23","ravet":"21-24","nigdi":"19-21","pimpri":"20-22","tathawade":"20-23","wakad":"22-25"},
+    "availability":"high"
+  },
+  {
+    "name": "Peas",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/Jc4cdhF.jpg",
+    "prices": {"akurdi":"60-65","punawale":"58-63","chinchwad":"57-62","kalewadi":"60-65","thergaon":"59-64","ravet":"58-63","nigdi":"55-60","pimpri":"60-65","tathawade":"59-64","wakad":"62-67"},
+    "availability":"medium"
+  },
+  {
+    "name": "Guava",
+    "category": "fruits",
+    "image": "https://i.imgur.com/TePzvXN.jpg",
+    "prices": {"akurdi":"50-55","punawale":"48-53","chinchwad":"49-54","kalewadi":"50-55","thergaon":"52-57","ravet":"53-58","nigdi":"47-52","pimpri":"50-55","tathawade":"49-54","wakad":"54-59"},
+    "availability":"high"
+  },
+  {
+    "name": "Strawberry",
+    "category": "fruits",
+    "image": "https://i.imgur.com/kL3ejhT.jpg",
+    "prices": {"akurdi":"250-270","punawale":"245-265","chinchwad":"248-268","kalewadi":"250-270","thergaon":"255-275","ravet":"260-280","nigdi":"240-260","pimpri":"250-270","tathawade":"248-268","wakad":"265-285"},
+    "availability":"medium"
+  },
+  {
+    "name": "Barley",
+    "category": "grains",
+    "image": "https://i.imgur.com/1GBXh7h.jpg",
+    "prices": {"akurdi":"50-55","punawale":"48-53","chinchwad":"49-54","kalewadi":"50-55","thergaon":"52-57","ravet":"53-58","nigdi":"47-52","pimpri":"50-55","tathawade":"49-54","wakad":"54-59"},
+    "availability":"medium"
+  },
+  {
+    "name": "Maize",
+    "category": "grains",
+    "image": "https://i.imgur.com/EcWbXZP.jpg",
+    "prices": {"akurdi":"45-50","punawale":"43-48","chinchwad":"44-49","kalewadi":"45-50","thergaon":"46-51","ravet":"47-52","nigdi":"42-47","pimpri":"45-50","tathawade":"44-49","wakad":"48-53"},
+    "availability":"medium"
+  },
+  {
+    "name": "Cheese",
+    "category": "dairy",
+    "image": "https://i.imgur.com/TbFv4tR.jpg",
+    "prices": {"akurdi":"300-350","punawale":"295-345","chinchwad":"298-348","kalewadi":"300-350","thergaon":"305-355","ravet":"310-360","nigdi":"290-340","pimpri":"300-350","tathawade":"298-348","wakad":"315-365"},
+    "availability":"medium"
+  },
+  {
+    "name": "Cloves",
+    "category": "spices",
+    "image": "https://i.imgur.com/fx84f0A.jpg",
+    "prices": {"akurdi":"400-450","punawale":"395-445","chinchwad":"398-448","kalewadi":"400-450","thergaon":"405-455","ravet":"410-460","nigdi":"390-440","pimpri":"400-450","tathawade":"398-448","wakad":"415-465"},
+    "availability":"low"
+  },
+  {
+    "name": "Cardamom",
+    "category": "spices",
+    "image": "https://i.imgur.com/kpQyVfo.jpg",
+    "prices": {"akurdi":"900-950","punawale":"895-945","chinchwad":"898-948","kalewadi":"900-950","thergaon":"905-955","ravet":"910-960","nigdi":"890-940","pimpri":"900-950","tathawade":"898-948","wakad":"915-965"},
+    "availability":"low"
+  },
+  {
+    "name": "Black Gram",
+    "category": "pulses",
+    "image": "https://i.imgur.com/7pQ8gGZ.jpg",
+    "prices": {"akurdi":"130-140","punawale":"128-138","chinchwad":"129-139","kalewadi":"130-140","thergaon":"132-142","ravet":"133-143","nigdi":"127-137","pimpri":"130-140","tathawade":"129-139","wakad":"134-144"},
+    "availability":"medium"
+  },
+  {
+    "name": "Kabuli Chana",
+    "category": "pulses",
+    "image": "https://i.imgur.com/6fHJpkS.jpg",
+    "prices": {"akurdi":"90-100","punawale":"88-98","chinchwad":"89-99","kalewadi":"90-100","thergaon":"92-102","ravet":"93-103","nigdi":"87-97","pimpri":"90-100","tathawade":"89-99","wakad":"94-104"},
+    "availability":"high"
+  },
+  {
+    "name": "Soybeans",
+    "category": "pulses",
+    "image": "https://i.imgur.com/KHhJYci.jpg",
+    "prices": {"akurdi":"110-120","punawale":"108-118","chinchwad":"109-119","kalewadi":"110-120","thergaon":"112-122","ravet":"113-123","nigdi":"107-117","pimpri":"110-120","tathawade":"109-119","wakad":"114-124"},
+    "availability":"medium"
+  },
+  {
+    "name": "Kidney Beans",
+    "category": "pulses",
+    "image": "https://i.imgur.com/ptDZjKt.jpg",
+    "prices": {"akurdi":"150-160","punawale":"148-158","chinchwad":"149-159","kalewadi":"150-160","thergaon":"152-162","ravet":"153-163","nigdi":"147-157","pimpri":"150-160","tathawade":"149-159","wakad":"154-164"},
+    "availability":"medium"
+  },
+  {
+    "name": "Kohlrabi",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/1F0vXkG.jpg",
+    "prices": {"akurdi":"40-44","punawale":"41-45","chinchwad":"39-43","kalewadi":"40-44","thergaon":"41-45","ravet":"42-46","nigdi":"38-42","pimpri":"40-44","tathawade":"39-43","wakad":"43-47"},
+    "availability":"medium"
+  },
+  {
+    "name": "Drumstick",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/FCrYqJr.jpg",
+    "prices": {"akurdi":"70-75","punawale":"68-73","chinchwad":"69-74","kalewadi":"70-75","thergaon":"71-76","ravet":"72-77","nigdi":"67-72","pimpri":"70-75","tathawade":"69-74","wakad":"73-78"},
+    "availability":"medium"
+  },
+  {
+    "name": "Tinda",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/6YkN9hX.jpg",
+    "prices": {"akurdi":"55-60","punawale":"54-59","chinchwad":"53-58","kalewadi":"55-60","thergaon":"56-61","ravet":"57-62","nigdi":"52-57","pimpri":"55-60","tathawade":"54-59","wakad":"58-63"},
+    "availability":"medium"
+  },
+  {
+    "name": "Pointed Gourd",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/qQJ6FjR.jpg",
+    "prices": {"akurdi":"60-65","punawale":"59-64","chinchwad":"58-63","kalewadi":"60-65","thergaon":"61-66","ravet":"62-67","nigdi":"57-62","pimpri":"60-65","tathawade":"59-64","wakad":"63-68"},
+    "availability":"medium"
+  },
+  {
+    "name": "Raw Banana",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/O1Wf3cS.jpg",
+    "prices": {"akurdi":"35-38","punawale":"36-39","chinchwad":"34-37","kalewadi":"35-38","thergaon":"36-39","ravet":"37-40","nigdi":"33-36","pimpri":"35-38","tathawade":"34-37","wakad":"38-41"},
+    "availability":"high"
+  },
+  {
+    "name": "Ash Gourd",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/E8Zlz0m.jpg",
+    "prices": {"akurdi":"30-35","punawale":"31-36","chinchwad":"29-34","kalewadi":"30-35","thergaon":"32-37","ravet":"33-38","nigdi":"28-33","pimpri":"30-35","tathawade":"29-34","wakad":"34-39"},
+    "availability":"medium"
+  },
+  {
+    "name": "Brussels Sprouts",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/Vu5l7G5.jpg",
+    "prices": {"akurdi":"150-160","punawale":"148-158","chinchwad":"149-159","kalewadi":"150-160","thergaon":"152-162","ravet":"153-163","nigdi":"147-157","pimpri":"150-160","tathawade":"149-159","wakad":"154-164"},
+    "availability":"low"
+  },
+  {
+    "name": "Amaranth Leaves",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/fI8A5cL.jpg",
+    "prices": {"akurdi":"25-28","punawale":"26-29","chinchwad":"24-27","kalewadi":"25-28","thergaon":"26-29","ravet":"27-30","nigdi":"23-26","pimpri":"25-28","tathawade":"24-27","wakad":"28-31"},
+    "availability":"high"
+  },
+  {
+    "name": "Snake Beans",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/TcvMQkb.jpg",
+    "prices": {"akurdi":"60-65","punawale":"61-66","chinchwad":"59-64","kalewadi":"60-65","thergaon":"62-67","ravet":"63-68","nigdi":"58-63","pimpri":"60-65","tathawade":"59-64","wakad":"64-69"},
+    "availability":"medium"
+  },
+  {
+    "name": "Sweet Corn",
+    "category": "vegetables",
+    "image": "https://i.imgur.com/bE2ZfCj.jpg",
+    "prices": {"akurdi":"45-50","punawale":"46-51","chinchwad":"44-49","kalewadi":"45-50","thergaon":"47-52","ravet":"48-53","nigdi":"43-48","pimpri":"45-50","tathawade":"44-49","wakad":"49-54"},
+    "availability":"high"
+  },
+  {
+    "name": "Jackfruit",
+    "category": "fruits",
+    "image": "https://i.imgur.com/K42aV8B.jpg",
+    "prices": {"akurdi":"60-70","punawale":"58-68","chinchwad":"59-69","kalewadi":"60-70","thergaon":"62-72","ravet":"63-73","nigdi":"57-67","pimpri":"60-70","tathawade":"59-69","wakad":"64-74"},
+    "availability":"medium"
+  },
+  {
+    "name": "Mulberry",
+    "category": "fruits",
+    "image": "https://i.imgur.com/Vq3oO8v.jpg",
+    "prices": {"akurdi":"180-200","punawale":"175-195","chinchwad":"178-198","kalewadi":"180-200","thergaon":"182-202","ravet":"185-205","nigdi":"170-190","pimpri":"180-200","tathawade":"178-198","wakad":"185-205"},
+    "availability":"medium"
+  },
+  {
+    "name": "Passion Fruit",
+    "category": "fruits",
+    "image": "https://i.imgur.com/8mNlQZf.jpg",
+    "prices": {"akurdi":"120-140","punawale":"118-138","chinchwad":"119-139","kalewadi":"120-140","thergaon":"122-142","ravet":"123-143","nigdi":"117-137","pimpri":"120-140","tathawade":"119-139","wakad":"124-144"},
+    "availability":"medium"
+  },
+  {
+    "name": "Apricot",
+    "category": "fruits",
+    "image": "https://i.imgur.com/7qXLbX0.jpg",
+    "prices": {"akurdi":"250-270","punawale":"245-265","chinchwad":"248-268","kalewadi":"250-270","thergaon":"252-272","ravet":"255-275","nigdi":"240-260","pimpri":"250-270","tathawade":"248-268","wakad":"255-275"},
+    "availability":"low"
+  },
+  {
+    "name": "Sapota (Chikoo)",
+    "category": "fruits",
+    "image": "https://i.imgur.com/TGJ5o3A.jpg",
+    "prices": {"akurdi":"45-50","punawale":"46-51","chinchwad":"44-49","kalewadi":"45-50","thergaon":"47-52","ravet":"48-53","nigdi":"43-48","pimpri":"45-50","tathawade":"44-49","wakad":"49-54"},
+    "availability":"high"
+  }
+]

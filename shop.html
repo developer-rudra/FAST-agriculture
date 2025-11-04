@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shop - FAST</title>
+<link rel="stylesheet" href="styles.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+<script src="shop.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="logo-container">
+      <img src="fast-logo.jpg" alt="FAST Logo" class="logo" />
+      <div class="logo-text">
+        <h1>FAST</h1>
+        <p>Fast Agriculture System Technology</p>
+      </div>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="weather.html">Weather</a></li>
+        <li><a href="market.html">Weekly Market</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li id="authLink"><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+<div class="shop-hero">
+  <div class="shop-overlay">
+    <h1>FAST Shop</h1>
+    <p>Explore high-quality seeds, tools, fertilizers, and equipment for smarter farming.</p>
+  </div>
+</div>
+
+
+<section class="market-filter">
+  <div class="filter-bar">
+    <input type="text" id="searchInput" placeholder="Search products..." />
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+      <option value="Seeds">Seeds</option>
+      <option value="Tools">Tools</option>
+      <option value="Fertilizers">Fertilizers</option>
+      <option value="Equipment">Equipment</option>
+    </select>
+    <select id="sortSelect">
+      <option value="name">Sort by Name</option>
+      <option value="priceLow">Price: Low to High</option>
+      <option value="priceHigh">Price: High to Low</option>
+      <option value="availability">Availability</option>
+    </select>
+  </div>
+</section>
+
+<main class="market-section">
+  <div class="shop-container" id="shopContainer">
+    <!-- Products will load dynamically here -->
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3>FAST</h3>
+        <p>Fast Agriculture System Technology</p>
+        <p>"Smart Farming for a Smarter Future"</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="weather.html">Weather</a></li>
+          <li><a href="market.html">Weekly Market</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-envelope"></i> info@fastfarming.org</p>
+        <p><i class="fas fa-phone"></i> +91 1234567890</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2025 FAST - All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const authLink = document.getElementById("authLink");
+  const userEmail = localStorage.getItem("userEmail");
+
+  if (userEmail) {
+    authLink.innerHTML = '<a href="profile.html">Profile</a>';
+  } else {
+    authLink.innerHTML = '<a href="login.html">Login</a>';
+  }
+});
+
+</script>
+</body>
+</html>

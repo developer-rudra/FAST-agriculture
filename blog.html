@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Blog - FAST</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 0;
+    color: #333;
+  }
+  header, footer {
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  }
+  header .container, footer .container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+    padding: 0;
+    margin: 0;
+  }
+  nav ul li a {
+    text-decoration: none;
+    color: #00a86b;
+    font-weight: 500;
+  }
+  .blog-section {
+    max-width: 800px;
+    margin: 50px auto;
+  }
+  .create-post {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+  }
+  .create-post input, .create-post textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+  .create-post button {
+    padding: 10px 20px;
+    background: linear-gradient(45deg, #00a86b, #ff7f00);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .create-post button:hover {
+    transform: translateY(-3px);
+  }
+
+  .post-card {
+    background: #fff;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+  .post-header {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .post-header img.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #00a86b;
+  }
+  .post-header .username {
+    font-weight: bold;
+    color: #00a86b;
+  }
+  .post-body img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+  }
+  .post-body p {
+    padding: 15px;
+  }
+  .post-footer {
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .like-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #ff3b30;
+  }
+  .like-btn.liked { color: #ff3b30; }
+
+  .comments-section {
+    padding: 0 15px 15px 15px;
+  }
+  .comments-list p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+  }
+  .comments-list p b {
+    color: #00a86b;
+  }
+  .comments-list .no-comments {
+    color: #888;
+    font-style: italic;
+  }
+  .comments-section input[type="text"] {
+    width: calc(100% - 100px);
+    padding: 8px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    margin-right: 5px;
+    font-size: 0.95rem;
+  }
+  .comments-section button {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    background: #00a86b;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .comments-section button:hover { opacity: 0.9; }
+
+  footer {
+    margin-top: 50px;
+    padding: 20px 0;
+    text-align: center;
+    background: #fff;
+    box-shadow: 0 -3px 10px rgba(0,0,0,0.05);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <h1>FAST Blog</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a id="authLink" href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="blog-section">
+  <div class="create-post">
+    <h3>Create New Post</h3>
+    <input type="text" id="postTitle" placeholder="Title"/>
+    <input type="text" id="postImage" placeholder="Image URL"/>
+    <textarea id="postDesc" placeholder="Description"></textarea>
+    <button onclick="createPost()">Post</button>
+  </div>
+
+  <div id="postsContainer"></div>
+</section>
+
+<footer>
+  &copy; 2025 FAST - All Rights Reserved
+</footer>
+
+<script>
+let userEmail = localStorage.getItem('userEmail');
+if (!userEmail) { window.location.href = 'login.html'; }
+
+const authLink = document.getElementById("authLink");
+authLink.textContent = "Profile";
+authLink.href = "profile.html";
+
+let posts = JSON.parse(localStorage.getItem('fastBlogs') || '[]');
+
+function renderPosts() {
+  const container = document.getElementById('postsContainer');
+  container.innerHTML = posts.map((p, i) => `
+    <div class="post-card">
+      <div class="post-header">
+        <img class="avatar" src="https://i.pravatar.cc/40?u=${p.user}" />
+        <span class="username">${p.user}</span>
+      </div>
+      <div class="post-body">
+        ${p.image ? `<img src="${p.image}" />` : ''}
+        <p><b>${p.title}</b></p>
+        <p>${p.desc}</p>
+      </div>
+      <div class="post-footer">
+        <button class="like-btn ${p.liked ? 'liked' : ''}" onclick="toggleLike(${i})">
+          <i class="fa${p.liked ? 's' : 'r'} fa-heart"></i>
+        </button>
+        <small>${new Date(p.date).toLocaleString()}</small>
+      </div>
+      <div class="comments-section">
+        <div id="comments-${i}" class="comments-list">
+          ${p.comments && p.comments.length > 0 ? p.comments.map(c => `<p><b>${c.user}:</b> ${c.text}</p>`).join('') : '<p class="no-comments">No comments yet.</p>'}
+        </div>
+        <input type="text" id="comment-input-${i}" placeholder="Add a comment..."/>
+        <button onclick="addComment(${i})">Comment</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function createPost() {
+  const title = document.getElementById('postTitle').value.trim();
+  const image = document.getElementById('postImage').value.trim();
+  const desc = document.getElementById('postDesc').value.trim();
+
+  if(!title && !desc) return alert('Title or Description required!');
+
+  posts.unshift({
+    user: userEmail.split("@")[0],
+    title, image, desc,
+    date: new Date(),
+    liked: false,
+    comments: []
+  });
+
+  localStorage.setItem('fastBlogs', JSON.stringify(posts));
+  document.getElementById('postTitle').value = '';
+  document.getElementById('postImage').value = '';
+  document.getElementById('postDesc').value = '';
+  renderPosts();
+}
+
+function toggleLike(index) {
+  posts[index].liked = !posts[index].liked;
+  localStorage.setItem('fastBlogs', JSON.stringify(posts));
+  renderPosts();
+}
+
+function addComment(postIndex) {
+  const input = document.getElementById(`comment-input-${postIndex}`);
+  const text = input.value.trim();
+  if(!text) return alert("Comment cannot be empty!");
+  
+  if(!posts[postIndex].comments) posts[postIndex].comments = [];
+  posts[postIndex].comments.push({
+    user: userEmail.split("@")[0],
+    text: text
+  });
+  localStorage.setItem('fastBlogs', JSON.stringify(posts));
+  input.value = '';
+  renderPosts();
+}
+
+renderPosts();
+</script>
+</body>
+</html>

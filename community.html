@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FAST Community - Connect & Share</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+
+        /* [Your existing CSS styles remain here] */
+
+        .community-main { padding-top: 100px; display: flex; gap: 30px; margin: 0 auto; max-width: 1400px; padding: 30px 20px; }
+
+        .info-panel { flex: 0 0 300px; background-color: white; padding: 30px; border-radius: var(--border-radius); box-shadow: var(--box-shadow); height: fit-content; position: sticky; top: 100px; }
+
+        .content-section { flex-grow: 1; }
+
+        .info-panel h3 { color: var(--primary-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; margin-bottom: 20px; }
+
+        .info-panel p { font-size: 1rem; color: var(--text-color); margin-bottom: 15px; line-height: 1.6; }
+
+        .info-panel ul { padding-left: 20px; }
+
+        .info-panel li { margin-bottom: 8px; color: var(--dark-color); list-style: disc; }
+
+        .blog-post { background-color: white; border-radius: var(--border-radius); box-shadow: var(--box-shadow); margin-bottom: 30px; overflow: hidden; transition: transform 0.3s ease; }
+
+        .blog-post:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15); }
+
+        .post-header { padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--light-color); }
+
+        .user-info { display: flex; align-items: center; }
+
+        .user-info img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 10px; border: 2px solid var(--primary-color); }
+
+        .user-info .username { font-weight: bold; color: var(--dark-color); }
+
+        .post-title { padding: 0 20px; margin-top: 15px; font-size: 1.5rem; color: var(--primary-color); }
+
+        .post-image img { width: 100%; max-height: 450px; object-fit: cover; margin-top: 10px; }
+
+        .post-content { padding: 15px 20px; }
+
+        .post-content .description { margin-bottom: 15px; color: var(--text-color); }
+
+        .comment-bar { display: flex; padding: 15px 20px; border-top: 1px solid var(--light-color); background-color: var(--light-color); }
+
+        .comment-bar input { flex-grow: 1; padding: 10px 15px; border: 1px solid #ddd; border-radius: 20px; margin-right: 10px; transition: border-color 0.3s ease; }
+
+        .comment-bar input:focus { outline: none; border-color: var(--primary-color); }
+
+        .comment-bar button { background-color: var(--accent-color); color: white; border: none; padding: 10px 15px; border-radius: 20px; cursor: pointer; transition: background-color 0.3s ease; }
+
+        .comment-bar button:hover { background-color: var(--dark-color); }
+
+        .group-chat-section { background-color: white; padding: 30px; border-radius: var(--border-radius); box-shadow: var(--box-shadow); margin-bottom: 30px; }
+
+        .chat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; }
+
+        .chat-header h3 { margin: 0; color: var(--dark-color); }
+
+        .create-gc-btn { background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); color: white; padding: 10px 20px; border-radius: 30px; border: none; cursor: pointer; transition: var(--transition); }
+
+        .create-gc-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0, 168, 107, 0.4); }
+
+        .group-list { display: flex; gap: 15px; margin-bottom: 20px; padding: 10px 0; overflow-x: auto; }
+
+        .group-list .group-card { flex-shrink: 0; }
+
+        .chat-box { height: 400px; border: 1px solid var(--light-color); border-radius: var(--border-radius); padding: 15px; overflow-y: auto; margin-bottom: 15px; background-color: #f9f9f9; }
+
+        .message { display: flex; margin-bottom: 15px; align-items: flex-start; }
+
+        .message.self { justify-content: flex-end; }
+
+        .message-content { max-width: 70%; padding: 10px 15px; border-radius: 15px; position: relative; font-size: 0.95rem; }
+
+        .message.other .message-content { background-color: var(--light-color); color: var(--text-color); border-bottom-left-radius: 0; }
+
+        .message.self .message-content { background-color: var(--primary-color); color: var(--light-text); border-bottom-right-radius: 0; }
+
+        .message-header { font-weight: bold; font-size: 0.85rem; margin-bottom: 5px; }
+
+        .message.self .message-header { text-align: right; color: var(--light-text); }
+
+        .message-timestamp { font-size: 0.75rem; color: #999; margin-top: 5px; display: block; }
+
+        .message.self .message-timestamp { color: #e0f2f1; }
+
+        .message-input { display: flex; gap: 10px; }
+
+        .message-input input { flex-grow: 1; padding: 12px 18px; border-radius: 30px; border: 1px solid var(--primary-color); font-size: 1rem; }
+
+        .message-input button { padding: 10px 20px; background-color: var(--accent-color); color: white; border: none; border-radius: 30px; cursor: pointer; }
+
+        .create-blog-section { background-color: var(--light-color); padding: 20px; border-radius: var(--border-radius); margin-bottom: 30px; }
+
+        .create-blog-section input, .create-blog-section textarea { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ddd; }
+
+        .create-blog-section button { background-color: var(--primary-color); color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; }
+
+        @media (max-width: 992px) { .community-main { flex-direction: column; gap: 20px; } .info-panel { position: static; width: 100%; } }
+
+    </style>
+
+</head>
+
+<body class="community-page">
+
+    <header>
+
+        <div class="container">
+
+            <div class="logo-container">
+
+                <img src="fast-logo.jpg" alt="FAST Logo" class="logo" />
+
+                <div class="logo-text">
+
+                    <h1>FAST</h1>
+
+                    <p>Fast Agriculture System Technology</p>
+
+                </div>
+
+            </div>
+
+            <nav>
+
+                <ul class="nav-links">
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="weather.html">Weather</a></li>
+
+                    <li><a href="market.html">Weekly Market</a></li>
+
+                    <li><a href="shop.html">Shop</a></li>
+
+                    <li><a href="community.html" class="active">Community</a></li>
+
+                    <li id="authLink"><a href="login.html">Login</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="community-main">
+
+        
+        <aside class="info-panel">
+
+            <h3>Our Initiative: FAST</h3>
+
+            <p>Welcome to the <b> FAST (Fast Agriculture System Technology) </b> community. This platform is designed to connect farmers from across India, fostering a space for collaborative learning and idea exchange.</p>
+
+           
+
+            <p>On this page, you can:</p>
+
+            <ul>
+
+                <li><strong>Interact</strong> in farmer-specific group chats.</li>
+
+                <li><strong>Create</strong> your own group chats (like Discord).</li>
+
+                <li><strong>Share</strong> your farming success and insights via blogs (like Instagram posts).</li>
+
+                <li><strong>Comment</strong> on posts to provide feedback and ideas.</li>
+
+            </ul>
+
+           
+
+            <hr style="margin: 20px 0;">
+
+           
+
+            <h3>Create a New Blog Post</h3>
+
+            <div class="create-blog-section">
+
+                <input type="text" id="blogTitle" placeholder="Post Title (e.g., Bumper Harvest)">
+
+                <input type="text" id="blogImageUrl" placeholder="Image URL (e.g., https://...)">
+
+                <textarea id="blogDescription" placeholder="Description... (e.g., Best new fertilizer method!)"></textarea>
+
+                <button onclick="createBlogPost()">Post to Community</button>
+
+            </div>
+
+        </aside>
+
+
+
+        <section class="content-section">
+
+           
+
+            <div class="group-chat-section">
+
+                <div class="chat-header">
+
+                    <h3>🌾Group Chats</h3>
+
+                    <button class="create-gc-btn" onclick="openCreateGroupModal()">
+
+                        <i class="fas fa-plus"></i> New Group
+
+                    </button>
+
+                </div>
+
+               
+
+                <div class="group-list" id="groupList">
+
+                    </div>
+
+
+
+                <div class="chat-area">
+
+                    <div class="chat-box" id="chatBox">
+
+                        <div style="text-align: center; color: var(--dark-color); padding: 50px;">
+
+                            Loading community data...
+
+                        </div>
+
+                    </div>
+
+                   
+
+                    <div class="message-input" style="display: none;">
+
+                        <input type="text" id="messageText" placeholder="Type your message here...">
+
+                        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i> Send</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <h2 style="margin-top: 50px;">🌍 Community Posts</h2>
+
+            <div class="blog-feed" id="blogFeed">
+
+                </div>
+
+        </section>
+
+    </main>
+
+
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-section">
+
+                    <h3>FAST</h3>
+
+                    <p>Fast Agriculture System Technology</p>
+
+                    <p>"Smart Farming for a Smarter Future"</p>
+
+                </div>
+
+                <div class="footer-section">
+
+                    <h3>Quick Links</h3>
+
+                    <ul>
+
+                        <li><a href="index.html">Home</a></li>
+
+                        <li><a href="weather.html">Weather</a></li>
+
+                        <li><a href="market.html">Weekly Market</a></li>
+
+                        <li><a href="shop.html">Shop</a></li>
+
+                        <li><a href="community.html">Community</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="footer-section">
+
+                    <h3>Contact Us</h3>
+
+                    <p><i class="fas fa-envelope"></i> info@fastfarming.org</p>
+
+                    <p><i class="fas fa-phone"></i> +91 1234567890</p>
+
+                    <div class="social-icons">
+
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="copyright">
+
+                <p>&copy; 2025 FAST - All Rights Reserved</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+<script>
+
+    // Global state variables
+
+    let currentUser = null;
+
+    let allGroups = [];
+
+    let currentGroupId = null;
+
+    let currentGroup = null;
+
+
+
+    // --- NEW: Setup Input Listeners ---
+
+    function setupInputListeners() {
+
+        // 1. CHAT INPUT LISTENER (Enter key for sending messages)
+
+        const messageInput = document.getElementById('messageText');
+
+        if (messageInput) {
+
+            messageInput.addEventListener('keypress', function(e) {
+
+                if (e.key === 'Enter' || e.keyCode === 13) {
+
+                    e.preventDefault();
+
+                    sendMessage();
+
+                }
+
+            });
+
+        }
+
+       
+
+        // 2. COMMENT INPUT LISTENERS (Setup is done dynamically in renderBlogFeed)
+
+    }
+
+
+
+    // --- AUTH & SETUP FUNCTIONS ---
+
+
+
+    function getStoredUser() {
+
+        const userData = localStorage.getItem('loggedInUser');
+
+        if (userData) {
+
+            try {
+
+                return JSON.parse(userData);
+
+            } catch (e) {
+
+                return null;
+
+            }
+
+        }
+
+        return null;
+
+    }
+
+
+
+    async function fetchUserData(email) {
+
+        try {
+
+            const res = await fetch('http://localhost:3000/profile', {
+
+                method: 'POST',
+
+                headers: { 'Content-Type': 'application/json' },
+
+                body: JSON.stringify({ email: email })
+
+            });
+
+            const result = await res.json();
+
+            if (result.success && result.user) {
+
+                localStorage.setItem('loggedInUser', JSON.stringify(result.user));
+
+                return result.user;
+
+            }
+
+            return null;
+
+        } catch (error) {
+
+            return null;
+
+        }
+
+    }
+
+   
+
+    async function checkLoginAndSetup() {
+        let user = getStoredUser();
+        const userEmail = user ? user.email : localStorage.getItem('userEmail');
+
+        if (!userEmail) {
+            window.location.href = 'login.html';
+            return;
+        }
+
+        if (!user || !user.username) {
+             user = await fetchUserData(userEmail);
+        }
+       
+        if (user) {
+            currentUser = user;
+           
+            // Header Logic
+            const authLinkContainer = document.getElementById("authLink");
+            if (authLinkContainer) {
+                authLinkContainer.innerHTML = `<a href="profile.html">Profile</a>`;
+            }
+
+            const selfUsernameElement = document.getElementById('selfUsername');
+            if (selfUsernameElement) {
+                selfUsernameElement.textContent = user.username;
+            }
+           
+            setupInputListeners();
+
+            await fetchGroups();
+
+            // Fetch blogs and comments 
+            await fetchBlogs();
+
+            const lastChatId = localStorage.getItem('activeChatId');
+            if (lastChatId) {
+                const chatId = parseInt(lastChatId);
+                currentGroup = allGroups.find(g => g.id === chatId);
+                if (currentGroup && currentGroup.members.some(m => m.email === currentUser.email)) {
+                    loadChat(chatId, currentGroup.name);
+                } else if (currentGroup) {
+                    showChatInfo(chatId);
+                }
+            }
+
+        } else {
+             // If fetchUserData fails (e.g., logged out on profile.html)
+             logout(); 
+        }
+    }
+
+   
+
+    function logout() {
+
+        localStorage.removeItem('userEmail');
+
+        localStorage.removeItem('loggedInUser');
+
+        localStorage.removeItem('activeChatId');
+
+        currentUser = null;
+
+        window.location.href = 'login.html';
+
+    }
+
+
+
+    // --- CHAT MANAGEMENT FUNCTIONS (Unchanged logic) ---
+
+
+
+    async function fetchGroups() {
+
+        try {
+
+            const res = await fetch('http://localhost:3000/groups');
+
+            allGroups = await res.json();
+
+            renderGroupList();
+
+           
+
+            if (!localStorage.getItem('activeChatId')) {
+
+                 document.getElementById('chatBox').innerHTML = `<div style="text-align: center; color: var(--dark-color); padding: 50px;">Select a chat from the list to view info or join.</div>`;
+
+            }
+
+            document.querySelector('.message-input').style.display = 'none';
+
+
+
+        } catch (e) {
+
+            console.error("Failed to fetch groups:", e);
+
+        }
+
+    }
+
+
+
+    function renderGroupList() {
+
+        const groupList = document.getElementById('groupList');
+
+        groupList.innerHTML = '';
+
+       
+
+        allGroups.forEach(group => {
+
+            const isCreator = currentUser && currentUser.username === group.creator;
+
+            const isMember = group.members.some(m => m.email === currentUser.email);
+
+           
+
+            const cardStyle = isMember ? 'background: #d2f3e2;' : '';
+
+
+
+            const deleteButton = isCreator
+
+                ? `<button class="delete-btn" style="color: #ff4d4d;" onclick="deleteGroup(event, ${group.id}, '${group.creator}')"><i class="fas fa-trash"></i></button>`
+
+                : '';
+
+           
+
+            const groupCardHTML = `
+
+                <div class="group-card" style="${cardStyle}" data-group-id="${group.id}" onclick="showChatInfo(${group.id})">
+
+                    <span>${group.name} (by ${group.creator})</span>
+
+                    ${deleteButton}
+
+                </div>
+
+            `;
+
+            groupList.insertAdjacentHTML('beforeend', groupCardHTML);
+
+        });
+
+    }
+
+
+
+    function showChatInfo(groupId) {
+
+        currentGroupId = groupId;
+
+        currentGroup = allGroups.find(g => g.id === groupId);
+
+       
+
+        localStorage.setItem('activeChatId', groupId);
+
+       
+
+        document.querySelector('.message-input').style.display = 'none';
+
+       
+
+        document.querySelectorAll('.group-card').forEach(card => card.style.border = 'none');
+
+       
+
+        if (!currentGroup) return;
+
+
+
+        const isMember = currentGroup.members.some(m => m.email === currentUser.email);
+
+       
+
+        document.querySelector(`.group-card[data-group-id="${groupId}"]`).style.border = '2px solid var(--accent-color)';
+
+       
+
+        let chatBoxContent = `
+
+            <div style="text-align: center; padding: 20px;">
+
+                <h3>${currentGroup.name}</h3>
+
+                <p style="margin: 10px 0; font-size: 0.9rem; color: #777;">Creator: ${currentGroup.creator}</p>
+
+               
+
+                <div style="max-height: 200px; overflow-y: auto; text-align: left; padding: 10px; border: 1px solid #eee; border-radius: 8px; margin: 15px 0;">
+
+                    <h4 style="color: var(--dark-color); margin-bottom: 10px;">👥 Members (${currentGroup.members.length}):</h4>
+
+                    <ul style="list-style: none; padding: 0; font-size: 0.9rem;">
+
+                        ${currentGroup.members.map(m => `<li><i class="fas fa-user-circle" style="color: var(--primary-color); margin-right: 5px;"></i>${m.username}${m.email === currentUser.email ? ' (You)' : ''}</li>`).join('')}
+
+                    </ul>
+
+                </div>
+
+               
+
+                <hr style="margin: 20px auto; width: 50%;">
+
+               
+
+                ${isMember
+
+                    ? `<button class="create-gc-btn" style="background: linear-gradient(45deg, #ff5722, #e64a19);" onclick="leaveGroup(${groupId})">Leave Chat</button>`
+
+                    : `<button class="create-gc-btn" onclick="joinGroup(${groupId})">Join Chat</button>`
+
+                }
+
+            </div>
+
+        `;
+
+       
+
+        document.getElementById('chatBox').innerHTML = chatBoxContent;
+
+       
+
+        if (isMember) {
+
+            loadChat(groupId, currentGroup.name);
+
+        }
+
+    }
+
+
+
+    async function loadChat(groupId, groupName) {
+
+        currentGroupId = groupId;
+
+        localStorage.setItem('activeChatId', groupId);
+
+       
+
+        try {
+
+            const res = await fetch(`http://localhost:3000/groups/${groupId}/messages`, { method: 'POST' });
+
+            const result = await res.json();
+
+           
+
+            const chatBox = document.getElementById('chatBox');
+
+            chatBox.innerHTML = `<div style="text-align: center; color: var(--dark-color); padding: 15px;">--- Chat History for **${groupName}** ---</div>`;
+
+
+
+            if (result.success && result.group) {
+
+                 const messages = result.group.messages || [];
+
+                 messages.forEach(msg => {
+
+                    const isSelf = msg.username === currentUser.username;
+
+                    chatBox.insertAdjacentHTML('beforeend', renderMessage(msg, isSelf));
+
+                 });
+
+            }
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+        } catch (e) {
+
+             console.error("Failed to load chat messages:", e);
+
+             document.getElementById('chatBox').innerHTML = `<div style="text-align: center; color: red; padding: 15px;">Failed to load messages.</div>`;
+
+        }
+
+        document.querySelector('.message-input').style.display = 'flex';
+
+    }
+
+
+
+    function renderMessage(msg, isSelf) {
+
+        const messageClass = isSelf ? 'self' : 'other';
+
+        return `
+
+            <div class="message ${messageClass}">
+
+                <div class="message-content">
+
+                    <span class="message-header">${isSelf ? 'You' : msg.username}</span>
+
+                    ${msg.text}
+
+                    <span class="message-timestamp">${msg.timestamp}</span>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+   
+
+    async function sendMessage() {
+
+        if (!currentUser || !currentGroupId) return;
+
+
+
+        const messageInput = document.getElementById('messageText');
+
+        const messageText = messageInput.value.trim();
+
+        if (!messageText) return;
+
+
+
+        // Optimistic UI update
+
+        const tempMessage = {
+
+            username: currentUser.username,
+
+            text: messageText,
+
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+
+        };
+
+        const chatBox = document.getElementById('chatBox');
+
+        chatBox.insertAdjacentHTML('beforeend', renderMessage(tempMessage, true));
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        messageInput.value = '';
+
+       
+        // Removed unnecessary alert/console.error comments
+
+        try {
+
+            const res = await fetch(`http://localhost:3000/groups/${currentGroupId}/send`, {
+
+                method: 'POST',
+
+                headers: { 'Content-Type': 'application/json' },
+
+                body: JSON.stringify({ username: currentUser.username, message: messageText })
+
+            });
+
+            const result = await res.json();
+
+           
+
+            if (result.success) {
+
+                fetchGroups();
+
+            } else {
+
+                 console.error("Failed to send message to server.");
+
+            }
+
+        } catch (e) {
+
+             console.error("Error connecting to server to send message.");
+
+        }
+
+    }
+
+
+
+
+
+    async function joinGroup(groupId) {
+
+        try {
+
+            const res = await fetch(`http://localhost:3000/groups/${groupId}/join`, {
+
+                method: 'POST',
+
+                headers: { 'Content-Type': 'application/json' },
+
+                body: JSON.stringify({ username: currentUser.username, email: currentUser.email })
+
+            });
+
+            const result = await res.json();
+
+
+
+            if (result.success) {
+
+                const index = allGroups.findIndex(g => g.id === groupId);
+
+                if (index !== -1) allGroups[index] = result.group;
+
+
+
+                renderGroupList();
+
+                loadChat(groupId, result.group.name);
+
+            } else {
+
+                console.error("Failed to join group.");
+
+            }
+
+        } catch (e) {
+
+             console.error("Error connecting to server to join group.");
+
+        }
+
+    }
+
+
+
+    async function leaveGroup(groupId) {
+
+        if (!confirm("Are you sure you want to leave this chat?")) return;
+
+        try {
+
+            const res = await fetch(`http://localhost:3000/groups/${groupId}/leave`, {
+
+                method: 'POST',
+
+                headers: { 'Content-Type': 'application/json' },
+
+                body: JSON.stringify({ email: currentUser.email })
+
+            });
+
+            const result = await res.json();
+
+
+
+            if (result.success) {
+
+                const index = allGroups.findIndex(g => g.id === groupId);
+
+                if (index !== -1) allGroups[index] = result.group;
+
+               
+
+                localStorage.removeItem('activeChatId');
+
+
+
+                renderGroupList();
+
+                showChatInfo(groupId);
+
+            } else {
+
+                console.error("Failed to leave group.");
+
+            }
+
+        } catch (e) {
+
+             console.error("Error connecting to server to leave group.");
+
+        }
+
+    }
+
+
+
+
+
+    function openCreateGroupModal() {
+
+        if (!currentUser) {
+
+            console.error('You must be logged in to create a group.');
+
+            return;
+
+        }
+
+
+
+        const groupName = prompt("Enter a name for the new group chat:");
+
+        if (groupName) {
+
+            createGroupOnServer(groupName);
+
+        }
+
+    }
+
+   
+
+    async function createGroupOnServer(groupName) {
+
+        try {
+
+            const res = await fetch('http://localhost:3000/create-group', {
+
+                method: 'POST',
+
+                headers: { 'Content-Type': 'application/json' },
+
+                body: JSON.stringify({ name: groupName, creatorUsername: currentUser.username, creatorEmail: currentUser.email })
+
+            });
+
+            const result = await res.json();
+
+           
+
+            if (result.success) {
+
+                allGroups.push(result.group);
+
+                renderGroupList();
+
+                loadChat(result.group.id, result.group.name);
+
+            } else {
+
+                console.error("Failed to create group on server.");
+
+            }
+
+        } catch (e) {
+
+            console.error("Error connecting to server for group creation.");
+
+        }
+
+    }
+
+
+
+    async function deleteGroup(event, groupId, creator) {
+
+         event.stopPropagation();
+
+         
+
+         if (!currentUser) return;
+
+         if(currentUser.username !== creator) {
+
+             console.error('Only the creator can delete this group.');
+
+             return;
+
+         }
+
+         
+
+         if (confirm("Are you sure you want to delete this chat? This cannot be undone.")) {
+
+             try {
+
+                 const res = await fetch(`http://localhost:3000/groups/${groupId}/delete`, { method: 'POST' });
+
+                 const result = await res.json();
+
+                 
+
+                 if (result.success) {
+
+                     allGroups = allGroups.filter(g => g.id !== groupId);
+
+                     renderGroupList();
+
+                     
+
+                     localStorage.removeItem('activeChatId');
+
+                     
+
+                     document.getElementById('chatBox').innerHTML = `<div style="text-align: center; color: #555; padding: 50px;">Group deleted. Select or create a new one.</div>`;
+
+                     document.querySelector('.message-input').style.display = 'none';
+
+                 } else {
+
+                     console.error("Failed to delete group on server.");
+
+                 }
+
+             } catch (e) {
+
+                 console.error("Error connecting to server to delete group.");
+
+             }
+
+         }
+
+    }
+
+
+
+    // --- BLOG MANAGEMENT FUNCTIONS (Updated renderBlogFeed and addComment) ---
+
+   
+
+    async function fetchBlogs() {
+
+        try {
+
+            const res = await fetch('http://localhost:3000/blogs');
+
+            const blogs = await res.json();
+
+            renderBlogFeed(blogs);
+
+        } catch (e) {
+
+            console.error("Failed to fetch blogs:", e);
+
+        }
+
+    }
+
+
+
+    function renderBlogFeed(blogs) {
+
+        const blogFeed = document.getElementById('blogFeed');
+
+        blogFeed.innerHTML = '';
+
+       
+
+        blogs.forEach(post => {
+
+            // FIX 1: Display button if email matches OR (email is missing AND username matches)
+            const isCreator = currentUser && (
+                currentUser.email === post.creatorEmail ||
+                (!post.creatorEmail && currentUser.username === post.creatorUsername)
+            );
+
+           
+            // Ensure ID is a string for image URL text (though this is purely cosmetic)
+            const initials = post.creatorUsername ? post.creatorUsername.substring(0, 2).toUpperCase() : '??';
+
+            const commentsHtml = post.comments.map(c =>
+
+                `<div class="comment" style="margin-bottom: 5px;"><span style="font-weight: bold; color: var(--dark-color);">${c.username}:</span> ${c.text}</div>`
+
+            ).join('');
+
+
+
+            const deleteBtnHtml = isCreator ?
+
+                `<button class="delete-btn" style="color: #ff4d4d; margin-left: auto;" onclick="deleteBlogPost(event, ${post.id})"><i class="fas fa-trash"></i> Delete Post</button>`
+
+                : '';
+
+
+
+            const postHtml = `
+
+                <article class="blog-post" id="post-${post.id}">
+
+                    <div class="post-header">
+
+                        <div class="user-info">
+
+                            <img src="https://placehold.co/40x40/00A86B/FFFFFF?text=${initials}" alt="User Profile">
+
+                            <span class="username">${post.creatorUsername}</span>
+
+                        </div>
+
+                        <span style="color: #999; font-size: 0.9rem;">${post.date}</span>
+
+                        ${deleteBtnHtml}
+
+                    </div>
+
+                   
+
+                    <h3 class="post-title">${post.title}</h3>
+
+
+
+                    <div class="post-image">
+
+                        <img src="${post.imageUrl || 'https://placehold.co/600x400/D2F3E2/00A86B?text=Community+Post'}" alt="${post.title}">
+
+                    </div>
+
+                   
+
+                    <div class="post-content">
+
+                        <p class="description">${post.description}</p>
+
+                        <div class="comments-section" id="comments-${post.id}">
+
+                            <p style="font-weight: 600; margin-bottom: 10px;">Comments:</p>
+
+                            ${commentsHtml}
+
+                        </div>
+
+                    </div>
+
+                    <div class="comment-bar">
+
+                        <input type="text" id="comment-input-${post.id}" data-post-id="${post.id}" placeholder="Add a comment...">
+
+                        <button onclick="addComment(${post.id})">Comment</button>
+
+                    </div>
+
+                </article>
+
+            `;
+
+            blogFeed.insertAdjacentHTML('beforeend', postHtml);
+
+           
+
+            // Setup ENTER key listener for the newly created input field
+
+            const inputField = document.getElementById(`comment-input-${post.id}`);
+
+            if (inputField) {
+
+                 inputField.addEventListener('keypress', function(e) {
+
+                    if (e.key === 'Enter' || e.keyCode === 13) {
+
+                        e.preventDefault();
+
+                        addComment(post.id); // Call addComment with the correct post ID
+
+                    }
+
+                 });
+
+            }
+
+        });
+
+    }
+
+
+
+    function createBlogPost() {
+
+        if (!currentUser) { console.error('You must be logged in to post.'); return; }
+
+       
+
+        const title = document.getElementById('blogTitle').value;
+
+        const imageUrl = document.getElementById('blogImageUrl').value;
+
+        const description = document.getElementById('blogDescription').value;
+
+       
+
+        if (!title || !description) {
+
+            console.error('Please enter a title and description.');
+
+            return;
+
+        }
+
+
+
+        const newPostData = {
+
+            title,
+
+            imageUrl,
+
+            description,
+
+            creatorUsername: currentUser.username,
+
+            // Include the creator's email for authorization checks on the server
+
+            creatorEmail: currentUser.email 
+
+        };
+
+       
+
+        sendBlogPostToServer(newPostData);
+
+       
+
+        document.getElementById('blogTitle').value = '';
+
+        document.getElementById('blogImageUrl').value = '';
+
+        document.getElementById('blogDescription').value = '';
+
+    }
+
+
+
+    async function sendBlogPostToServer(postData) {
+
+        try {
+
+            const res = await fetch('http://localhost:3000/blogs/post', {
+
+                method: 'POST',
+
+                headers: { 'Content-Type': 'application/json' },
+
+                body: JSON.stringify(postData)
+
+            });
+
+            const result = await res.json();
+
+           
+
+            if (result.success) {
+
+                fetchBlogs();
+
+            } else {
+
+                console.error("Failed to post blog to server.");
+
+            }
+
+        } catch (e) {
+
+            console.error("Error connecting to server for blog post.");
+
+        }
+
+    }
+
+
+
+    // --- FIX: Correct username display and add delete post logic ---
+
+    async function addComment(postId) {
+
+        if (!currentUser) { console.error('You must be logged in to comment.'); return; }
+
+
+
+        const inputElement = document.getElementById(`comment-input-${postId}`);
+
+        const commentText = inputElement.value;
+
+       
+
+        if (!commentText.trim()) return;
+
+
+
+        const commentData = {
+
+            username: currentUser.username,
+
+            commentText: commentText
+
+        };
+
+       
+
+        try {
+
+            const res = await fetch(`http://localhost:3000/blogs/${postId}/comment`, {
+
+                method: 'POST',
+
+                headers: { 'Content-Type': 'application/json' },
+
+                body: JSON.stringify(commentData)
+
+            });
+
+            const result = await res.json();
+
+           
+
+            if (result.success) {
+
+                fetchBlogs();
+
+            } else {
+
+                console.error("Failed to post comment.");
+
+            }
+
+            inputElement.value = '';
+
+        } catch (e) {
+
+             console.error("Error connecting to server to comment.");
+
+        }
+
+    }
+
+   
+
+// NEW FUNCTION: Delete a blog post
+    async function deleteBlogPost(event, postId) {
+        event.stopPropagation();
+       
+        // Log data before deletion attempt for debugging
+        console.log(`Attempting to delete post ID: ${postId}`);
+        console.log(`User email for authorization: ${currentUser ? currentUser.email : 'N/A'}`);
+
+        if (!currentUser || !currentUser.email) {
+            console.error("User not logged in or email missing.");
+            return;
+        }
+
+        if (confirm("Are you sure you want to delete this blog post? This cannot be undone.")) {
+
+            try {
+                // FIX: Send ONLY the creatorEmail to match the server-side check.
+                const res = await fetch(`http://localhost:3000/blogs/${postId}/delete`, {
+
+                    method: 'POST',
+
+                    headers: { 'Content-Type': 'application/json' },
+
+                    body: JSON.stringify({ 
+                        creatorEmail: currentUser.email // This sends the required email for server-side verification
+                    })
+
+                });
+
+
+
+                // Check response status before trying to parse JSON, as errors might return non-JSON
+                if (res.ok) { // res.ok checks for status 200-299
+                    const result = await res.json();
+                    
+                    if (result.success) {
+                        fetchBlogs();
+                    } else {
+                        console.error(`Failed to delete post: ${result.message}`);
+                    }
+                } else if (res.status === 403) {
+                     console.error("403 Forbidden: You are not the creator of this post.");
+                     // Re-fetch in case of forbidden to ensure UI reflects current server state
+                     fetchBlogs(); 
+                } else if (res.status === 404) {
+                     console.error("404 Not Found: Post does not exist.");
+                } else {
+                    const errorText = await res.text();
+                    console.error(`Server error during deletion (Status ${res.status}): ${errorText}`);
+                }
+            } catch (e) {
+
+                console.error("Error connecting to server to delete post.", e);
+
+            }
+
+        }
+
+    }
+
+
+    // ... (omitted closing script and body tags)
+
+
+
+    // --- Initialisation ---
+
+    window.onload = function() {
+
+        checkLoginAndSetup();
+
+        // document.getElementById('currentYear').textContent = new Date().getFullYear(); // Removed since no 'currentYear' element exists in HTML
+
+    }
+
+    
+
+    window.addEventListener('pageshow', function(event) {
+        if (event.persisted) {
+            console.log("Page loaded from cache, re-checking login status.");
+            checkLoginAndSetup();
+        }
+    });
+
+</script>
+
+</body>
+
+</html>

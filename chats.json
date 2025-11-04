@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "id": 1762190988602,
+      "name": "Chinchwad",
+      "creator": "Mrudul",
+      "members": [
+        {
+          "username": "Mrudul",
+          "email": "mrudulghadigaonkar@gmail.com"
+        }
+      ],
+      "messages": []
+    },
+    {
+      "id": 1762190999985,
+      "name": "Pimpri",
+      "creator": "Mrudul",
+      "members": [
+        {
+          "username": "Mrudul",
+          "email": "mrudulghadigaonkar@gmail.com"
+        }
+      ],
+      "messages": []
+    }
+  ]
+}

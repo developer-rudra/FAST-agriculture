@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile - FAST</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+
+  <style>
+    /* ---- UNIQUE PROFILE STYLING ---- */
+    body {
+      background: linear-gradient(to right, #f0fff4, #e6f7ff);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+    }
+
+    .profile-section {
+      max-width: 1000px;
+      margin: 120px auto;
+      background: #fff;
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .profile-header h2 {
+      font-size: 2rem;
+      color: #00a86b;
+    }
+
+    .logout-btn {
+      padding: 10px 20px;
+      background: linear-gradient(45deg, #00a86b, #ff7f00);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,168,107,0.3);
+    }
+
+    .profile-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .detail-card {
+      background: #f9f9f9;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .detail-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .detail-card i {
+      color: #00a86b;
+      margin-right: 10px;
+    }
+
+    .orders-section h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .order-card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      background: #fafafa;
+      transition: 0.3s;
+    }
+
+    .order-card:hover {
+      background: #f0fff4;
+      transform: scale(1.01);
+    }
+
+    .order-card p {
+      margin: 5px 0;
+      font-size: 0.95rem;
+    }
+
+    .no-orders {
+      color: #888;
+      font-style: italic;
+    }
+
+    footer {
+      margin-top: 100px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo-container">
+      <img src="fast-logo.jpg" alt="FAST Logo" class="logo" />
+      <div class="logo-text">
+        <h1>FAST</h1>
+        <p>Fast Agriculture System Technology</p>
+      </div>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="weather.html">Weather</a></li>
+        <li><a href="market.html">Weekly Market</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li id="authLink"><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="profile-section">
+  <div class="profile-header">
+    <h2>Your Profile</h2>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <div id="profileDetails" class="profile-details"></div>
+
+  <div class="orders-section">
+    <h3>Your Orders</h3>
+    <div id="orders"></div>
+  </div>
+</section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h3>FAST</h3>
+          <p>Fast Agriculture System Technology</p>
+          <p>"Smart Farming for a Smarter Future"</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="weather.html">Weather</a></li>
+            <li><a href="market.html">Weekly Market</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="community.html">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Us</h3>
+          <p><i class="fas fa-envelope"></i> info@fastfarming.org</p>
+          <p><i class="fas fa-phone"></i> +91 1234567890</p>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2025 FAST - All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  async function loadProfile() {
+      const email = localStorage.getItem('userEmail');
+      if (!email) { window.location.href = 'login.html'; return; }
+
+      const res = await fetch('http://localhost:3000/profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+      });
+
+      const result = await res.json();
+      if (!result.success) {
+          alert(result.message);
+          
+          // Clear remaining tokens and redirect if API call fails
+          if(localStorage.getItem('userEmail')) {
+              logout(); 
+              return;
+          }
+          window.location.href = 'login.html';
+          return;
+      }
+      
+      // Crucial step: Store the full user object for other pages like community.html
+      localStorage.setItem('loggedInUser', JSON.stringify(result.user));
+
+      const user = result.user;
+      const orders = result.orders;
+
+      document.getElementById('profileDetails').innerHTML = `
+        <div class="detail-card"><i class="fas fa-user"></i><b>Username:</b> ${user.username}</div>
+        <div class="detail-card"><i class="fas fa-id-badge"></i><b>Name:</b> ${user.firstName} ${user.lastName}</div>
+        <div class="detail-card"><i class="fas fa-envelope"></i><b>Email:</b> ${user.email}</div>
+        <div class="detail-card"><i class="fas fa-phone"></i><b>Phone:</b> ${user.phone}</div>
+      `;
+
+      const ordersDiv = document.getElementById('orders');
+      if (orders.length === 0) {
+          ordersDiv.innerHTML = `<p class="no-orders">No previous orders found.</p>`;
+      } else {
+          ordersDiv.innerHTML = orders.map(o => `
+            <div class="order-card">
+              <p><b>Order #${o.orderNumber}</b></p>
+              <p><b>Product:</b> ${o.product}</p>
+              <p><b>Price:</b> ₹${o.price}</p>
+              <p><b>Name:</b> ${o.name}</p>
+              <p><b>Email:</b> ${o.email}</p>
+              <p><b>Phone:</b> ${o.phone}</p>
+              <p><b>Address:</b> ${o.address}</p>
+              <p><b>Date:</b> ${new Date(o.date).toLocaleString()}</p>
+            </div>
+          `).join('');
+      }
+  }
+
+  function logout() {
+      // 🚀 FIX: Clear ALL relevant session storage keys used across the site
+      localStorage.removeItem('userEmail');
+      localStorage.removeItem('loggedInUser'); // Key used by community.html
+      localStorage.removeItem('activeChatId'); // Key used by community.html
+      window.location.href = 'login.html';
+  }
+
+  loadProfile();
+  </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const authLink = document.getElementById("authLink");
+  const userEmail = localStorage.getItem("userEmail");
+
+  if (userEmail) {
+    authLink.innerHTML = '<a href="profile.html">Profile</a>';
+  } else {
+    authLink.innerHTML = '<a href="login.html">Login</a>';
+  }
+});
+
+</script>
+
+
+</body>
+</html>

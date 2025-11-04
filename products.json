@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Tomato Seeds",
+    "category": "Seeds",
+    "price": 120,
+    "availability": "In Stock",
+    "description": "High quality tomato seeds for home and commercial farming.",
+    "image": "tomato-seeds.jpg"
+  },
+  {
+    "name": "Potato Seeds",
+    "category": "Seeds",
+    "price": 100,
+    "availability": "In Stock",
+    "description": "Reliable potato seeds for high yield and disease resistance.",
+    "image": "potato-seeds.jpg"
+  },
+  {
+    "name": "Chili Seeds",
+    "category": "Seeds",
+    "price": 150,
+    "availability": "Limited",
+    "description": "Premium chili seeds suitable for spicy crop lovers.",
+    "image": "chili-seeds.jpg"
+  },
+  {
+    "name": "Carrot Seeds",
+    "category": "Seeds",
+    "price": 90,
+    "availability": "In Stock",
+    "description": "Fresh carrot seeds for nutritious harvests.",
+    "image": "carrot-seeds.jpg"
+  },
+  {
+    "name": "Cucumber Seeds",
+    "category": "Seeds",
+    "price": 110,
+    "availability": "Out of Stock",
+    "description": "Cucumber seeds for healthy and fresh cucumbers.",
+    "image": "cucumber-seeds.jpg"
+  },
+  {
+    "name": "Hand Hoe",
+    "category": "Tools",
+    "price": 450,
+    "availability": "In Stock",
+    "description": "Durable hand hoe for small-scale farming and gardening.",
+    "image": "hand-hoe.jpg"
+  },
+  {
+    "name": "Pruning Shears",
+    "category": "Tools",
+    "price": 650,
+    "availability": "Limited",
+    "description": "Sharp pruning shears for precise plant trimming.",
+    "image": "pruning-shears.jpg"
+  },
+  {
+    "name": "Shovel",
+    "category": "Tools",
+    "price": 800,
+    "availability": "In Stock",
+    "description": "Heavy-duty shovel for digging and planting.",
+    "image": "shovel.jpg"
+  },
+  {
+    "name": "Garden Trowel",
+    "category": "Tools",
+    "price": 350,
+    "availability": "In Stock",
+    "description": "Compact trowel for gardening and soil work.",
+    "image": "trowel.jpg"
+  },
+  {
+    "name": "Rake",
+    "category": "Tools",
+    "price": 500,
+    "availability": "Out of Stock",
+    "description": "Garden rake for leaf collection and soil leveling.",
+    "image": "rake.jpg"
+  },
+  {
+    "name": "Organic Fertilizer",
+    "category": "Fertilizers",
+    "price": 600,
+    "availability": "Limited",
+    "description": "Eco-friendly fertilizer for healthier crops and better yield.",
+    "image": "fertilizer.jpg"
+  },
+  {
+    "name": "Compost",
+    "category": "Fertilizers",
+    "price": 400,
+    "availability": "In Stock",
+    "description": "Natural compost for soil enrichment and growth.",
+    "image": "compost.jpg"
+  },
+  {
+    "name": "Nitrogen Fertilizer",
+    "category": "Fertilizers",
+    "price": 700,
+    "availability": "In Stock",
+    "description": "Boosts plant growth and green foliage.",
+    "image": "nitrogen-fertilizer.jpg"
+  },
+  {
+    "name": "Potash Fertilizer",
+    "category": "Fertilizers",
+    "price": 650,
+    "availability": "Limited",
+    "description": "Improves flowering and fruit quality.",
+    "image": "potash-fertilizer.jpg"
+  },
+  {
+    "name": "Phosphate Fertilizer",
+    "category": "Fertilizers",
+    "price": 550,
+    "availability": "Out of Stock",
+    "description": "Enhances root development and crop productivity.",
+    "image": "phosphate-fertilizer.jpg"
+  },
+  {
+    "name": "Water Pump",
+    "category": "Equipment",
+    "price": 4500,
+    "availability": "Out of Stock",
+    "description": "Efficient water pump for irrigation purposes.",
+    "image": "water-pump.jpg"
+  },
+  {
+    "name": "Sprinkler System",
+    "category": "Equipment",
+    "price": 3500,
+    "availability": "In Stock",
+    "description": "Automatic sprinkler for effective irrigation.",
+    "image": "sprinkler.jpg"
+  },
+  {
+    "name": "Tractor Plow",
+    "category": "Equipment",
+    "price": 15000,
+    "availability": "Limited",
+    "description": "High-efficiency plow for tractor farming.",
+    "image": "tractor-plow.jpg"
+  },
+  {
+    "name": "Irrigation Pipes",
+    "category": "Equipment",
+    "price": 2500,
+    "availability": "In Stock",
+    "description": "Durable pipes for irrigation networks.",
+    "image": "irrigation-pipes.jpg"
+  },
+  {
+    "name": "Greenhouse Kit",
+    "category": "Equipment",
+    "price": 12000,
+    "availability": "In Stock",
+    "description": "Complete greenhouse kit for crop protection.",
+    "image": "greenhouse.jpg"
+  }
+]

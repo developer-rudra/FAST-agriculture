@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Place Order - FAST</title>
+<link rel="stylesheet" href="styles.css"/>
+<script src="place-order.js" defer></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ===== FAST Header ===== -->
+<header>
+  <div class="container">
+    <div class="logo-container">
+      <img src="fast-logo.jpg" alt="FAST Logo" class="logo" />
+      <div class="logo-text">
+        <h1>FAST</h1>
+        <p>Fast Agriculture System Technology</p>
+      </div>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="weather.html">Weather</a></li>
+        <li><a href="market.html">Weekly Market</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li id="authLink"><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+<main class="market-section" style="margin-top:120px;">
+<div class="order-container">
+  <h2>Place Your Order</h2>
+
+  <!-- Product Preview -->
+  <div class="product-preview">
+    <img id="productImage" src="" alt="Product Image" />
+    <p id="productPreviewName"></p>
+  </div>
+
+<form id="orderForm">
+  <label>Product</label>
+  <select id="productSelect" required>
+    <option value="">-- Select a Product --</option>
+  </select>
+
+  <label>Name</label>
+  <input type="text" id="customerName" required />
+
+  <label>Email</label>
+  <input type="email" id="customerEmail" required />
+
+  <label>Phone</label>
+  <input type="tel" id="customerPhone" required />
+
+  <label>Address</label>
+  <textarea id="customerAddress" required></textarea>
+
+  <button type="submit">Place Order</button>
+</form>
+
+</div>
+
+</main>
+
+<!-- ===== FAST Footer ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3>FAST</h3>
+        <p>Fast Agriculture System Technology</p>
+        <p>"Smart Farming for a Smarter Future"</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="weather.html">Weather</a></li>
+          <li><a href="market.html">Weekly Market</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-envelope"></i> info@fastfarming.org</p>
+        <p><i class="fas fa-phone"></i> +91 1234567890</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2025 FAST - All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const authLink = document.getElementById("authLink");
+  const userEmail = localStorage.getItem("userEmail");
+
+  if (userEmail) {
+    authLink.innerHTML = '<a href="profile.html">Profile</a>';
+  } else {
+    authLink.innerHTML = '<a href="login.html">Login</a>';
+  }
+});
+
+</script>
+</body>
+</html>

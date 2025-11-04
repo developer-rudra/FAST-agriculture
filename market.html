@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weekly Market - FAST</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="logo-container">
+      <img src="fast-logo.jpg" alt="FAST Logo" class="logo" />
+      <div class="logo-text">
+        <h1>FAST</h1>
+        <p>Fast Agriculture System Technology</p>
+      </div>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="weather.html">Weather</a></li>
+        <li><a href="market.html" class="active">Weekly Market</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li id="authLink"><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+<div class="market-hero">
+  <div class="market-overlay">
+    <h1>Weekly Agricultural Market</h1>
+    <p>Compare prices of vegetables, fruits, grains, and more across local markets in your area.</p>
+  </div>
+</div>
+
+
+  <section class="market-filter">
+    <form class="filter-form" id="filterForm">
+      <div class="filter-input">
+        <select id="locationSelect">
+          <option value="all">All Locations</option>
+          <option value="akurdi">Akurdi</option>
+          <option value="punawale">Punawale</option>
+          <option value="chinchwad">Chinchwad</option>
+          <option value="kalewadi">Kalewadi</option>
+          <option value="thergaon">Thergaon</option>
+          <option value="ravet">Ravet</option>
+          <option value="nigdi">Nigdi</option>
+          <option value="pimpri">Pimpri</option>
+          <option value="tathawade">Tathawade</option>
+          <option value="wakad">Wakad</option>
+        </select>
+      </div>
+
+      <div class="filter-input">
+        <select id="categorySelect">
+          <option value="all">All Categories</option>
+          <option value="vegetables">Vegetable</option>
+          <option value="fruits">Fruit</option>
+          <option value="grains">Grain</option>
+          <option value="dairy">Dairy</option>
+          <option value="spices">Spices</option>
+          <option value="pulses">Pulses</option>
+        </select>
+      </div>
+
+      <div class="filter-input">
+        <select id="sortSelect">
+          <option value="none">Sort By</option>
+          <option value="lowToHigh">Price: Low to High</option>
+          <option value="highToLow">Price: High to Low</option>
+          <option value="availability">Availability</option>
+        </select>
+      </div>
+
+      <div class="filter-input">
+        <button type="button" id="showResultsBtn">
+          <i class="fa-solid fa-magnifying-glass"></i> Show Results
+        </button>
+      </div>
+    </form>
+  </section>
+
+<main class="market-section">
+  <div class="market-table-wrapper">
+    <h2><i class="fa-solid fa-store"></i> Market Prices</h2>
+    <div class="market-table-container">
+      <table class="market-table" id="marketTable">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Price Range (₹/kg)</th>
+            <th>Availability</th>
+            <th>Day of Sale</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- Data will load here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3>FAST</h3>
+        <p>Fast Agriculture System Technology</p>
+        <p>"Smart Farming for a Smarter Future"</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="weather.html">Weather</a></li>
+          <li><a href="market.html">Weekly Market</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-envelope"></i> info@fastfarming.org</p>
+        <p><i class="fas fa-phone"></i> +91 1234567890</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2025 FAST - All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
+
+  <script src="market.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const authLink = document.getElementById("authLink");
+  const userEmail = localStorage.getItem("userEmail");
+
+  if (userEmail) {
+    authLink.innerHTML = '<a href="profile.html">Profile</a>';
+  } else {
+    authLink.innerHTML = '<a href="login.html">Login</a>';
+  }
+});
+
+</script>
+</body>
+</html>
